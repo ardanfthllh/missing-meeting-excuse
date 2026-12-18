@@ -19,6 +19,10 @@ function validateEntry(entry: string): void {
     fail("Entry must contain actual text, not whitespace only.");
   }
 
+  if (entry !== entry.trim()) {
+    fail("Entry must not start or end with whitespace.");
+  }
+
   if (/[\r\n]/.test(entry)) {
     fail("Entry must not contain a line break.");
   }
